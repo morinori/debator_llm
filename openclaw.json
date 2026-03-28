@@ -1,0 +1,29 @@
+{
+  "env": {
+    "vars": {
+      "BRAVE_API_KEY": "YOUR_BRAVE_API_KEY"
+    }
+  },
+  "agents": {
+    "list": [
+      {
+        "id": "claude-debater",
+        "name": "claude-debater",
+        "workspace": "<OPENCLAW_HOME>/workspace/debate-agents/claude-debater",
+        "model": "anthropic/claude-opus-4-5-20251101"
+      },
+      {
+        "id": "gpt-debater",
+        "name": "gpt-debater",
+        "workspace": "<OPENCLAW_HOME>/workspace/debate-agents/gpt-debater",
+        "model": "openai-codex/gpt-5.2"
+      },
+      {
+        "id": "claude-judge",
+        "name": "claude-judge",
+        "workspace": "<OPENCLAW_HOME>/workspace/debate-agents/claude-judge",
+        "model": "openai-codex/gpt-5.2"
+      }
+    ]
+  }
+}
