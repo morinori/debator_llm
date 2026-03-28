@@ -31,7 +31,7 @@ The script writes progress logs to `stderr` and prints the final result to `stdo
 - `python3`
 - `openclaw` CLI
 - A working `openclaw agent` environment
-- `BRAVE_API_KEY` if you want keyword-based web search before debate execution
+- `BRAVE_API_KEY` for keyword-based web search
 - Three registered agents in `openclaw.json`
   - `claude-debater`
   - `gpt-debater`
@@ -114,7 +114,7 @@ openclaw agents list
 
 ## Usage
 
-In OpenClaw, this project is intended to be used through chat triggers rather than calling the script manually.
+In OpenClaw, this project is primarily used through chat triggers.
 
 Chat trigger:
 
@@ -130,10 +130,10 @@ Extended output / full transcript trigger:
 
 Typical behavior:
 
-- `/debate`: run the standard debate flow and return the final judged summary
-- `/debate-full`: run the same debate flow, save the transcript, and send the full `.md` file as an attachment
+- `/debate`: return the final judged summary
+- `/debate-full`: save the transcript and send the full `.md` attachment
 
-Script entrypoint:
+Manual script entrypoint:
 
 ```bash
 python3 skills/debate/scripts/debate.py "Can AI replace human creativity?"
@@ -166,10 +166,10 @@ The judge is prompted to return a final summary with these sections:
 
 The current OpenClaw workspace rules define these command behaviors:
 
-- `/debate` and `/debate-full` both parse the topic and optional round count such as `3라운드`
-- default round count is `10`
+- `/debate` and `/debate-full` both parse the topic and optional round count such as `3 rounds`
+- the default round count is `10`
 - topics containing market or macro keywords may trigger a web search first and append a short fact card to the debate prompt
-- that web search flow requires `BRAVE_API_KEY` to be configured in OpenClaw
+- that web search flow requires `BRAVE_API_KEY`
 - the pipeline sends a short status notice before execution
 - `/debate-full` saves the transcript under `<OPENCLAW_HOME>/workspace/tmp/debate/`
 
